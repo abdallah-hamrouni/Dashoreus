@@ -1,9 +1,57 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import AlertMessage from "../AlertMessage";
+import {
+  canChoosePdfSaveLocation,
+  savePreviewPdf,
+} from "../../utils/savePreviewPdf";
 import Modal from "../ui/Modal";
 import Icon from "../ui/Icon";
 
 export default function PdfPreviewDialog({ preview, onClose }) {
   const url = preview?.url;
+  const [saving, setSaving] = useState(false);
+  const [saveFeedback, setSaveFeedback] = useState(null);
+  const savePending = useRef(false);
+  const canChooseLocation = canChoosePdfSaveLocation();
+  const feedback =
+    saveFeedback && saveFeedback.url === url ? saveFeedback.result : null;
+
+  async function handleDownload() {
+    if (!preview || savePending.current) return;
+    const currentPreview = preview;
+    savePending.current = true;
+    setSaving(true);
+    setSaveFeedback(null);
+    try {
+      const result = await savePreviewPdf(currentPreview);
+      if (result.status === "cancelled") return;
+      setSaveFeedback({
+        url: currentPreview.url,
+        result: {
+          type: "success",
+          message:
+            result.status === "saved"
+              ? `PDF enregistré sous « ${result.fileName} ».`
+              : "Téléchargement lancé.",
+        },
+      });
+    } catch (error) {
+      console.error("Erreur enregistrement PDF :", error);
+      setSaveFeedback({
+        url: currentPreview.url,
+        result: {
+          type: "error",
+          message:
+            error.name === "NotAllowedError"
+              ? "L’accès au fichier a été refusé. Autorisez l’enregistrement ou choisissez un autre emplacement."
+              : "Impossible d’enregistrer le PDF. Vérifiez l’emplacement choisi et réessayez.",
+        },
+      });
+    } finally {
+      savePending.current = false;
+      setSaving(false);
+    }
+  }
 
   useEffect(() => {
     return () => {
@@ -39,14 +87,20 @@ export default function PdfPreviewDialog({ preview, onClose }) {
               >
                 Fermer
               </button>
-              <a
-                href={url}
-                download={preview.fileName}
+              <button
+                type="button"
                 className="button button-primary"
+                onClick={handleDownload}
+                disabled={saving}
+                aria-busy={saving}
               >
-                <Icon name="download" size={16} />
-                Télécharger le PDF
-              </a>
+                {saving ? (
+                  <span className="spinner" aria-hidden="true" />
+                ) : (
+                  <Icon name="download" size={16} />
+                )}
+                {saving ? "Enregistrement…" : "Télécharger le PDF"}
+              </button>
             </div>
           </>
         )
@@ -57,6 +111,16 @@ export default function PdfPreviewDialog({ preview, onClose }) {
           <p className="pdf-document-name" title={preview.fileName}>
             {preview.fileName}
           </p>
+          <p className="pdf-save-location-hint">
+            <Icon name="pin" size={13} />
+            {canChooseLocation
+              ? "Le dossier choisi sera proposé pour vos prochains PDF."
+              : "L’emplacement dépend des paramètres de téléchargement de votre navigateur."}
+          </p>
+          <AlertMessage
+            result={feedback}
+            onDismiss={() => setSaveFeedback(null)}
+          />
           <object
             data={url}
             type="application/pdf"

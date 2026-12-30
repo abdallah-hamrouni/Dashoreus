@@ -3,7 +3,7 @@
 const API_URL = "http://localhost:3000/api/historique";
 
 async function handleResponse(res) {
-  let data = null;
+  let data;
 
   try {
     data = await res.json();
@@ -26,7 +26,7 @@ function cleanToken(token) {
     : token;
 }
 
-export async function getHistoriqueDashboard(token, role) {
+export async function getHistoriqueDashboard(token, role, signal) {
   const tokenValue = cleanToken(token);
 
   if (!tokenValue) {
@@ -39,6 +39,8 @@ export async function getHistoriqueDashboard(token, role) {
 
   const res = await fetch(url, {
     method: "GET",
+    signal,
+    cache: "no-store",
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${tokenValue}`,

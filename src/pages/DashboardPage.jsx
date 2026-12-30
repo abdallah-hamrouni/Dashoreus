@@ -16,6 +16,7 @@ import PdfPreviewDialog from "../components/dashboard/PdfPreviewDialog";
 import AlertMessage from "../components/AlertMessage";
 import Icon from "../components/ui/Icon";
 import { PageTransition } from "../components/ui/Motion";
+import { mapDeliveryHistory } from "../utils/mapDeliveryHistory";
 import HomeDashboardPage from "./dashboard/HomeDashboardPage";
 import LivraisonsPage from "./dashboard/LivraisonsPage";
 import ProfilPage from "./dashboard/ProfilPage";
@@ -27,7 +28,6 @@ export default function DashboardPage({ initialPage = "ACCUEIL" }) {
   const [session, setSession] = useState(getDashboardSession);
   const [historique, setHistorique] = useState([]);
   const [isLoadingHistorique, setIsLoadingHistorique] = useState(true);
-  const [activeEtablissement, setActiveEtablissement] = useState("ALL");
   const [loadingPdfId, setLoadingPdfId] = useState(null);
   const [activePage, setActivePage] = useState(initialPage);
   const [historyError, setHistoryError] = useState("");
@@ -42,7 +42,7 @@ export default function DashboardPage({ initialPage = "ACCUEIL" }) {
     };
   }, []);
   useEffect(() => {
-    if (!session.token || !session.user) return;
+    if (!session.token || !session.user || !["LIVRAISONS", "PROFIL"].includes(activePage)) return;
     let active = true;
     async function load() {
       try {
@@ -66,12 +66,20 @@ export default function DashboardPage({ initialPage = "ACCUEIL" }) {
     return () => {
       active = false;
     };
-  }, [session, retry]);
+  }, [session, retry, activePage]);
   function logout() {
     pdfRequest.current += 1;
     setPdfPreview(null);
     clearDashboardSession();
     setSession({ token: null, user: null, result: null });
+  }
+  function changePage(page) {
+    if (page === activePage) return;
+    if (["LIVRAISONS", "PROFIL"].includes(page)) {
+      setIsLoadingHistorique(true);
+      setHistoryError("");
+    }
+    setActivePage(page);
   }
   function reloadHistory() {
     setIsLoadingHistorique(true);
@@ -100,6 +108,7 @@ export default function DashboardPage({ initialPage = "ACCUEIL" }) {
       });
       if (requestId !== pdfRequest.current) return;
       setPdfPreview({
+        blob,
         url: URL.createObjectURL(blob),
         fileName,
         returnFocusTo,
@@ -152,36 +161,7 @@ export default function DashboardPage({ initialPage = "ACCUEIL" }) {
           },
         ];
 
-    const livraisons = historique.map((item) => {
-      const patients = Array.isArray(item.patients) ? item.patients : [];
-
-      const totalPiluliersFromPatients = patients.reduce((sum, patient) => {
-        return sum + Number(patient.nbpilulier || 0);
-      }, 0);
-
-      return {
-        id: item.id,
-        etablissementId: String(item.code_resid || ""),
-        etablissementNom: item.nom_residence || "Établissement",
-        numcaisse: item.numcaisse || "-",
-        statut:
-          item.statut === "SIGNE" ? "Livrée" : item.statut || "En attente",
-        dateAction: item.date_action,
-        dateDebut: item.date_debut_livraison,
-        dateFin: item.date_fin_livraison,
-        nomSignataire: item.nom_signataire || "-",
-        commentaireGlobal: item.commentaire_global || "",
-        patients: Number(item.nombre_patients || patients.length || 0),
-        piluliers: Number(
-          item.nombre_piluliers || totalPiluliersFromPatients || 0,
-        ),
-        totalCaisses: Number(item.total_caisses || 0),
-        caissesScannees: Number(item.caisses_scannes || 0),
-        caissesLivreesGlobales: Number(item.caisses_livrees_globales || 0),
-        caissesRestantesGlobales: Number(item.caisses_restantes_globales || 0),
-        patientsList: patients,
-      };
-    });
+    const livraisons = mapDeliveryHistory(historique);
 
     const etablissementsHistorique = Object.values(
       livraisons.reduce((acc, livraison) => {
@@ -219,13 +199,13 @@ export default function DashboardPage({ initialPage = "ACCUEIL" }) {
   }, [session, historique]);
 
   if (!session.token || !session.user) return <Navigate to="/auth" replace />;
-  const showHistory = ["ACCUEIL", "LIVRAISONS", "PROFIL"].includes(activePage);
+  const showHistory = ["LIVRAISONS", "PROFIL"].includes(activePage);
   return (
     <DashboardLayout
       user={dashboardData.user}
       logout={logout}
       activePage={activePage}
-      setActivePage={setActivePage}
+      setActivePage={changePage}
     >
       <div className="stack">
         <AlertMessage result={feedback} onDismiss={() => setFeedback(null)} />
@@ -261,11 +241,8 @@ export default function DashboardPage({ initialPage = "ACCUEIL" }) {
                 {activePage === "ACCUEIL" && (
                   <HomeDashboardPage
                     {...dashboardData}
-                    activeEtablissement={activeEtablissement}
-                    setActiveEtablissement={setActiveEtablissement}
-                    onGeneratePdf={handleGeneratePdf}
-                    loadingPdfId={loadingPdfId}
-                    setActivePage={setActivePage}
+                    token={session.token}
+                    setActivePage={changePage}
                   />
                 )}
                 {activePage === "LIVRAISONS" && (
@@ -279,7 +256,13 @@ export default function DashboardPage({ initialPage = "ACCUEIL" }) {
                 )}
                 {activePage === "STATISTIQUES" && (
                   <Suspense fallback={<DashboardSkeleton />}>
-                    <StatistiquesPage />
+                    <StatistiquesPage
+                      token={session.token}
+                      user={dashboardData.user}
+                      etablissements={dashboardData.etablissements}
+                      onGeneratePdf={handleGeneratePdf}
+                      loadingPdfId={loadingPdfId}
+                    />
                   </Suspense>
                 )}
                 {activePage === "PROFIL" && <ProfilPage {...dashboardData} />}

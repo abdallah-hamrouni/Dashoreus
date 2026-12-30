@@ -137,3 +137,29 @@ Le générateur `src/utils/generateLivraisonPdf.js`, préservé pendant la refon
 `src/components/dashboard/PdfPreviewDialog.jsx` a été ajouté. `DashboardPage.jsx` orchestre l’aperçu, `DeliveriesTable.jsx` présente le bouton comme une consultation, et `Modal.jsx` ainsi que `App.css` gèrent le dialogue et son adaptation aux petits écrans.
 
 Vérifications : compilation réussie, ESLint des composants modifiés et 15 assertions navigateur avec réponses API interceptées. Elles couvrent l’absence de téléchargement automatique, l’affichage d’un PDF valide, l’identité exacte du fichier téléchargé avec le document affiché, l’absence d’un second appel API au téléchargement, l’ouverture dans un onglet, les erreurs, le mobile, le retour du focus et la libération des URL temporaires.
+
+## Évolution — choix de l’emplacement d’enregistrement
+
+Le bouton bleu **Télécharger le PDF** ouvre maintenant **Enregistrer sous** lorsque le navigateur prend en charge `showSaveFilePicker` dans un contexte sécurisé (HTTPS ou localhost). Le nom du bon de livraison est proposé et le fichier affiché est écrit à l’emplacement choisi, sans nouvel appel API ni régénération du PDF.
+
+Le sélecteur utilise l’identifiant stable `oreus-delivery-pdf`. Le navigateur mémorise le dernier dossier sélectionné pour cet identifiant et le propose dans les fenêtres suivantes, sur le même site et le même profil. Chaque clic ouvre une nouvelle fenêtre de confirmation avec le nom du PDF courant ; le dossier reste modifiable. Cette préférence est gérée par le navigateur et peut être perdue si ses données sont effacées.
+
+Une annulation laisse l’aperçu ouvert et ne lance aucun téléchargement. Un refus d’accès ou une erreur d’écriture est affiché dans l’aperçu. Le bouton est désactivé pendant l’enregistrement pour éviter un double clic. Les navigateurs sans ce sélecteur conservent le téléchargement habituel et affichent que l’emplacement dépend de leurs paramètres.
+
+Ce comportement concerne le bouton de l’application. Les commandes intégrées au lecteur PDF natif et l’onglet de consultation séparé restent gérés par le navigateur.
+
+Fichiers : `src/utils/savePreviewPdf.js` (créé), `src/components/dashboard/PdfPreviewDialog.jsx`, `src/pages/DashboardPage.jsx` et `src/App.css`.
+
+Vérifications : compilation et ESLint des fichiers modifiés réussis, 9 assertions du service d’enregistrement et 15 assertions navigateur. Le sélecteur a été simulé ; une véritable écriture `FileSystemWritableFileStream` a été vérifiée dans le stockage privé du navigateur isolé et comparée au PDF prévisualisé. Les contrôles couvrent l’identifiant stable, le nom proposé, l’annulation, les permissions, les erreurs d’écriture, les doubles clics et le repli sur le téléchargement habituel. La sélection d’un dossier dans la fenêtre Windows réelle reste à vérifier manuellement.
+
+Références : [MDN — showSaveFilePicker](https://developer.mozilla.org/en-US/docs/Web/API/Window/showSaveFilePicker), [Chrome — File System Access](https://developer.chrome.com/docs/capabilities/web-apis/file-system-access).
+
+## Évolution — stabilisation du chargement PDF en développement
+
+Un second serveur Vite de contrôle, lié à `127.0.0.1:5173`, a été arrêté ; le serveur du projet sur `localhost:5173` est conservé. Les deux instances servaient des identifiants de cache de dépendances différents.
+
+`vite.config.js` prépare désormais `jspdf` et `jspdf-autotable` via `optimizeDeps.include`. Le générateur reste chargé à la demande. La modification de configuration a relancé l’optimisation du serveur existant.
+
+Vérifications : compilation et ESLint réussis ; import de l’URL exacte signalée, génération d’un PDF valide, réouverture et génération après rechargement sans cache vérifiés sur `http://localhost:5173` avec des réponses API interceptées dans un navigateur isolé. Aucun échec de chargement de script ni exception JavaScript n’a été relevé pendant ce parcours.
+
+Si un onglet déjà ouvert conserve l’échec de l’ancien import, effectuer **Ctrl + Maj + R** puis réessayer le bouton PDF. Référence : [Vite — dépannage des imports dynamiques](https://vite.dev/guide/troubleshooting#failed-to-fetch-dynamically-imported-module-error).

@@ -2,6 +2,7 @@ import { useState } from "react";
 import Icon from "../ui/Icon";
 import { formatDeliveryDate } from "../../utils/dashboardMetrics";
 import EmptyState from "./EmptyState";
+import { getDeliveryCaisses, groupCaisseTypes } from "../../utils/caisseTypes";
 
 export default function DeliveriesTable({
   livraisons = [],
@@ -10,6 +11,7 @@ export default function DeliveriesTable({
   title = "Historique des livraisons",
   action,
   children,
+  showPatients = true,
   emptyText = "Les livraisons de cet établissement apparaîtront ici.",
 }) {
   const [requestedPage, setRequestedPage] = useState(1);
@@ -26,7 +28,7 @@ export default function DeliveriesTable({
             <h2>{title}</h2>
             <span className="count-label">{livraisons.length}</span>
           </div>
-          <p>Caisses, patients et documents de livraison.</p>
+          <p>{showPatients ? "Caisses, patients et documents de livraison." : "Caisses, piluliers et documents de livraison."}</p>
         </div>
         {action}
       </div>
@@ -39,7 +41,7 @@ export default function DeliveriesTable({
             role="region"
             aria-label="Tableau des livraisons, défilement horizontal disponible"
           >
-            <table className="deliveries-table">
+            <table className="deliveries-table history-deliveries-table">
               <caption className="sr-only">
                 {title} — {livraisons.length} livraison(s)
               </caption>
@@ -47,9 +49,7 @@ export default function DeliveriesTable({
                 <tr>
                   <th scope="col">Résidence</th>
                   <th scope="col">Caisses</th>
-                  <th scope="col" className="table-numeric">
-                    Patients
-                  </th>
+                  {showPatients && <th scope="col" className="table-numeric">Patients</th>}
                   <th scope="col" className="table-numeric">
                     Piluliers
                   </th>
@@ -69,12 +69,12 @@ export default function DeliveriesTable({
                         <strong>{item.etablissementNom || "—"}</strong>
                       </div>
                     </td>
-                    <td>
-                      <CaisseBadges value={item.numcaisse} />
+                    <td className="history-caisses-cell">
+                      <CaisseBadges caisses={item.caisses} value={item.numcaisse} />
                     </td>
-                    <td className="table-numeric">
+                    {showPatients && <td className="table-numeric">
                       {Number(item.patients || 0).toLocaleString("fr-FR")}
-                    </td>
+                    </td>}
                     <td className="table-numeric">
                       {Number(item.piluliers || 0).toLocaleString("fr-FR")}
                     </td>
@@ -161,16 +161,28 @@ export default function DeliveriesTable({
     </section>
   );
 }
-function CaisseBadges({ value }) {
-  const caisses = String(value || "—")
-    .split(",")
-    .map((caisse) => caisse.trim())
-    .filter(Boolean);
+function CaisseBadges({ caisses = [], value }) {
+  const details = getDeliveryCaisses({ caisses, numcaisse: value });
+  const types = groupCaisseTypes(details);
+  if (!types.length) return <span className="history-caisse-missing">Types non renseignés</span>;
   return (
-    <div className="caisse-badges">
-      {caisses.map((caisse, index) => (
-        <span key={`${caisse}-${index}`}>{caisse}</span>
+    <ul className="history-caisse-types" aria-label="Quantités et types de caisses">
+      {types.map((type) => (
+        <li
+          key={type.key}
+          className="planned-caisse-type history-caisse-type !text-[20px] !px-1 !py-1"
+          style={{
+            "--crate-type-color": type.color,
+            "--crate-type-background": `${type.color}14`,
+          }}
+        >
+          <span className="planned-caisse-type-label">
+            <span className="planned-caisse-type-dot" aria-hidden="true" />
+            <strong>{type.count}</strong>{""}
+            <span>{type.label}</span>
+          </span>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

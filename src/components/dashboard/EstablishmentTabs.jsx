@@ -3,6 +3,7 @@ export default function EstablishmentTabs({
   activeEtablissement,
   setActiveEtablissement,
   livraisons = [],
+  countLabel = "livraison(s)",
 }) {
   const options = [
     { id: "ALL", nom: "Tous les établissements" },
@@ -30,9 +31,10 @@ export default function EstablishmentTabs({
             aria-pressed={String(activeEtablissement) === id}
             onClick={() => setActiveEtablissement(item.id)}
             title={item.nom}
+            aria-label={`${item.nom}, ${count} ${countLabel}`}
           >
             <span>{item.nom}</span>
-            <span>{count}</span>
+
           </button>
         );
       })}

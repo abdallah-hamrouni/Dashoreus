@@ -80,7 +80,7 @@ export function ActivityChart({ monthly, large = false }) {
                 />
                 <XAxis
                   dataKey="label"
-                  tick={{ fontSize: 10, fill: "#607682" }}
+                  tick={{ fontSize: 14, fill: "#4a606b" }}
                   tickLine={false}
                   axisLine={false}
                   minTickGap={20}
@@ -88,7 +88,7 @@ export function ActivityChart({ monthly, large = false }) {
                 />
                 <YAxis
                   allowDecimals={false}
-                  tick={{ fontSize: 10, fill: "#607682" }}
+                  tick={{ fontSize: 14, fill: "#4a606b" }}
                   tickLine={false}
                   axisLine={false}
                 />

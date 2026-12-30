@@ -2486,3 +2486,766 @@
     padding-inline: 12px;
   }
 }
+
+.pdf-save-location-hint {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: 7px;
+  color: #607682;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.pdf-save-location-hint > svg {
+  margin-top: 2px;
+}
+.pdf-document-dialog .notice {
+  flex-shrink: 0;
+}
+
+/* Today's deliveries and the next four calendar days */
+.planning-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.planning-summary {
+  padding: 24px;
+}
+.planning-summary-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+.planning-summary-heading h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #3c535e;
+}
+.planning-summary-heading p {
+  margin-top: 5px;
+  color: #607682;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.planning-summary-value {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+  color: #607682;
+  font-size: 13px;
+}
+.planning-summary-value strong {
+  color: #304f5a;
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.planning-summary-detail {
+  margin-top: 18px;
+  border-top: 1px solid #e8eef1;
+  padding-top: 13px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #607682;
+}
+.planning-summary-featured {
+  background: linear-gradient(120deg, #326f7e, #254f5d);
+  border-color: #326f7e;
+}
+.planning-summary-featured .planning-summary-heading h2,
+.planning-summary-featured .planning-summary-value strong {
+  color: #fff;
+}
+.planning-summary-featured .planning-summary-heading p,
+.planning-summary-featured .planning-summary-value,
+.planning-summary-featured .planning-summary-detail {
+  color: #d3e8ed;
+}
+.planning-summary-featured .planning-summary-detail {
+  border-color: #ffffff24;
+}
+.planning-summary-featured .icon-tile {
+  color: #d3e8ed;
+  background: #ffffff12;
+  border-color: #ffffff20;
+}
+.planning-filters {
+  padding: 14px 0;
+  overflow: hidden;
+}
+.planning-filters .establishment-tabs {
+  padding-block: 0;
+}
+.planned-caisses-panel .table-heading > .icon-tile {
+  height: 36px;
+  width: 36px;
+}
+.planned-period,
+.planned-pharmacy {
+  display: block;
+  margin-top: 5px;
+  color: #607682;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.planned-period {
+  white-space: nowrap;
+}
+.planned-caisses-table {
+  min-width: 640px;
+}
+.planned-caisses-table .table-date {
+  color: #3d6978;
+  font-weight: 600;
+}
+@media (max-width: 767px) {
+  .planning-summary-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .planning-summary {
+    padding: 20px;
+  }
+  .delivery-overview .table-heading {
+    padding-inline: 16px;
+  }
+}
+
+.planning-completion {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+}
+.planning-completion > svg {
+  flex-shrink: 0;
+}
+
+/* Comfortable dashboard typography */
+.dashboard-shell {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.dashboard-shell .page-heading h1 {
+  font-size: clamp(28px, 2.4vw, 34px);
+}
+.dashboard-shell .page-heading p {
+  max-width: 760px;
+  font-size: 16px;
+  color: #4a606b;
+}
+.dashboard-shell .eyebrow {
+  font-size: 13px;
+}
+.dashboard-shell .nav-item,
+.dashboard-shell .button,
+.dashboard-shell .text-link,
+.dashboard-shell .filter-field input,
+.dashboard-shell .filter-field select,
+.dashboard-shell .account-menu button {
+  font-size: 16px;
+}
+.dashboard-shell .nav-item {
+  min-height: 48px;
+}
+.dashboard-shell .filter-field input,
+.dashboard-shell .filter-field select,
+.dashboard-shell .field input {
+  min-height: 46px;
+}
+.dashboard-shell .workspace-card strong,
+.dashboard-shell .sidebar-note strong,
+.dashboard-shell .sidebar-user strong,
+.dashboard-shell .account-trigger-text strong,
+.dashboard-shell .account-menu-info,
+.dashboard-shell .breadcrumb,
+.dashboard-shell .topbar-date,
+.dashboard-shell .small,
+.dashboard-shell .field > label,
+.dashboard-shell .notice,
+.dashboard-shell .info-note,
+.dashboard-shell .filter-summary,
+.dashboard-shell .period-chip {
+  font-size: 14px;
+}
+.dashboard-shell .workspace-card small,
+.dashboard-shell .sidebar-note p,
+.dashboard-shell .sidebar-user small,
+.dashboard-shell .account-trigger-text small,
+.dashboard-shell .sidebar-brand > span,
+.dashboard-shell .sidebar-label,
+.dashboard-shell .dashboard-footer {
+  font-size: 13px;
+}
+.dashboard-shell .sidebar-brand > span,
+.dashboard-shell .sidebar-label {
+  letter-spacing: 0.1em;
+}
+.dashboard-shell .account-menu-info strong,
+.dashboard-shell .table-residence strong,
+.dashboard-shell .overview-banner h2,
+.dashboard-shell .kpi-label {
+  font-size: 16px;
+}
+.dashboard-shell .table-heading h2,
+.dashboard-shell .panel-heading h2,
+.dashboard-shell .planning-summary-heading h2,
+.dashboard-shell .empty-state h3 {
+  font-size: 20px;
+  line-height: 1.4;
+}
+.dashboard-shell .table-heading-title {
+  flex-wrap: wrap;
+}
+.dashboard-shell .table-heading p,
+.dashboard-shell .panel-heading p,
+.dashboard-shell .planning-summary-heading p,
+.dashboard-shell .overview-banner p,
+.dashboard-shell .empty-state p,
+.dashboard-shell .kpi-footer,
+.dashboard-shell .chart-legend,
+.dashboard-shell .status-legend,
+.dashboard-shell .chart-tooltip,
+.dashboard-shell .donut-value > span {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.dashboard-shell .establishment-tab {
+  max-width: 340px;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+.dashboard-shell .establishment-tab > span:last-child,
+.dashboard-shell .count-label {
+  font-size: 14px;
+}
+.dashboard-shell .deliveries-table {
+  font-size: 16px;
+  color: #415b67;
+}
+.dashboard-shell .deliveries-table th {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4a606b;
+  padding-block: 16px;
+}
+.dashboard-shell .deliveries-table td {
+  padding-block: 20px;
+  color: #415b67;
+}
+.dashboard-shell .table-residence strong {
+  max-width: 300px;
+}
+.dashboard-shell .table-residence .icon-tile {
+  width: 38px;
+  height: 38px;
+}
+.dashboard-shell .table-date,
+.dashboard-shell .caisse-badges > span,
+.dashboard-shell .badge,
+.dashboard-shell .pdf-button,
+.dashboard-shell .table-bottom {
+  font-size: 14px;
+}
+.dashboard-shell .pdf-button {
+  min-height: 40px;
+  padding: 9px 11px;
+}
+.dashboard-shell .pagination .icon-button {
+  width: 38px;
+  height: 38px;
+}
+.dashboard-shell .table-bottom {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.dashboard-shell .dashboard-footer {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.dashboard-shell .planning-summary-value {
+  margin-top: 24px;
+  font-size: 17px;
+}
+.dashboard-shell .planning-summary-value strong {
+  font-size: 46px;
+}
+.dashboard-shell .planning-summary-detail {
+  font-size: 16px;
+  line-height: 1.75;
+  margin-top: 22px;
+  padding-top: 17px;
+}
+.planning-residence-progress {
+  margin-bottom: 8px;
+}
+.planning-residence-progress strong {
+  font-weight: 700;
+}
+.planning-remaining {
+  font-size: 15px;
+}
+.planning-completion {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.planned-caisses-table {
+  min-width: 880px;
+}
+.planned-caisses-table .table-residence {
+  min-width: 230px;
+  align-items: flex-start;
+}
+.planned-caisse-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  min-width: 240px;
+  max-width: 440px;
+  list-style: none;
+}
+.planned-caisse-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px 11px;
+  border: 1px solid #dfe8ec;
+  border-radius: 8px;
+  background: #f5f8fa;
+  color: #3c5866;
+}
+.planned-caisse-number {
+  font-size: 16px;
+  font-weight: 600;
+}
+.planned-caisse-delivered {
+  color: #246548;
+  background: #edf7f2;
+  border-color: #cfe7d9;
+}
+.planned-caisse-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 14px;
+}
+.planned-group-count,
+.planned-group-detail,
+.planned-pharmacy,
+.planned-period {
+  display: block;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #506873;
+  margin-top: 6px;
+}
+.planned-caisse-delivered .planned-period {
+  color: #397359;
+}
+.planned-period {
+  white-space: normal;
+}
+.planned-group-status {
+  min-width: 150px;
+}
+.planned-group-status .badge {
+  padding: 7px 10px;
+}
+.planned-scroll-hint {
+  display: none;
+}
+@media (max-width: 767px) {
+  .dashboard-shell .page-heading {
+    flex-wrap: wrap;
+  }
+  .dashboard-shell .page-heading .button {
+    font-size: 15px;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .dashboard-shell .page-heading .button svg {
+    width: 16px;
+    height: 16px;
+  }
+  .dashboard-shell .overview-banner {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .dashboard-shell .overview-banner .text-link {
+    font-size: 15px;
+    gap: 6px;
+    margin-left: 0;
+  }
+  .dashboard-shell .page-heading h1 {
+    font-size: 28px;
+  }
+  .dashboard-shell .planning-summary-value strong {
+    font-size: 42px;
+  }
+  .dashboard-shell .table-bottom {
+    padding-inline: 16px;
+  }
+  .planned-scroll-hint {
+    display: block;
+    padding: 0 16px 14px;
+    color: #506873;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+.dashboard-shell .field input,
+.dashboard-shell .field select,
+.dashboard-shell .field textarea,
+.dashboard-shell .info-item dd,
+.dashboard-shell .activity-row,
+.dashboard-shell .residence-card strong,
+.dashboard-shell .pdf-preview-content strong,
+.dashboard-shell .profile-hero p,
+.dashboard-shell .detail-panel > p,
+.dashboard-shell .modal-body {
+  font-size: 16px;
+  line-height: 1.65;
+}
+.dashboard-shell .field input,
+.dashboard-shell .field select {
+  min-height: 46px;
+}
+.dashboard-shell .field > label,
+.dashboard-shell .field-message,
+.dashboard-shell .info-item dt,
+.dashboard-shell .residence-card small,
+.dashboard-shell .pdf-preview-heading,
+.dashboard-shell .pdf-preview-content p,
+.dashboard-shell .danger-zone p,
+.dashboard-shell .rank-info small,
+.dashboard-shell .pdf-document-filename,
+.dashboard-shell .pdf-save-location-hint {
+  font-size: 14px;
+}
+.dashboard-shell .detail-panel h2,
+.dashboard-shell .danger-zone h2,
+.dashboard-shell .modal h2 {
+  font-size: 20px;
+}
+.dashboard-shell .chart-tooltip strong,
+.dashboard-shell .rank-info strong {
+  font-size: 16px;
+}
+.dashboard-shell .chart-tooltip p {
+  font-size: 14px;
+}
+
+/* Compact global overview cards */
+.dashboard-shell .planning-summary {
+  --planning-delivered-color: #bce6d6;
+  position: relative;
+  padding: 20px 22px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.dashboard-shell .planning-summary:not(.planning-summary-featured) {
+  background: linear-gradient(130deg, #fff 45%, #f0f8fa);
+  border-top: 3px solid #a7d2dc;
+}
+.dashboard-shell .planning-summary-featured {
+  border-top: 3px solid #75bccb;
+  background:
+    radial-gradient(ellipse at 100% 0, #7cbccc30, transparent 55%),
+    linear-gradient(115deg, #326f7e, #254f5d);
+}
+.dashboard-shell .planning-summary-heading {
+  align-items: center;
+  gap: 12px;
+}
+.dashboard-shell .planning-summary-heading h2 {
+  font-size: 20px;
+}
+.dashboard-shell .planning-summary-heading p {
+  margin-top: 2px;
+}
+.dashboard-shell .planning-summary-heading .icon-tile {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+.planning-summary-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 14px 16px;
+}
+.dashboard-shell .planning-summary-value {
+  margin: 0;
+  gap: 9px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.dashboard-shell .planning-summary-value strong {
+  font-size: 46px;
+}
+.dashboard-shell .planning-summary-statuses {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.planning-summary-statuses > span,
+.planning-upcoming-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid #d5e8ee;
+  border-radius: 8px;
+  color: #426674;
+  background: #eaf5f8;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.planning-summary-statuses strong {
+  font-size: 16px;
+}
+.planning-summary-featured .planning-summary-statuses > span {
+  color: #e2f1f5;
+  background: #ffffff0d;
+  border-color: #ffffff26;
+}
+.planning-summary-featured .planning-summary-statuses > .planning-status-delivered {
+  color: #234b57;
+  background: var(--planning-delivered-color);
+  border-color: var(--planning-delivered-color);
+}
+.planning-summary-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid #dfeaf0;
+  border-radius: 11px;
+  background: #f0f6f8;
+}
+.planning-summary-metric {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px 12px;
+}
+.planning-summary-metric + .planning-summary-metric {
+  border-left: 1px solid #dfeaf0;
+}
+.planning-metric-icon {
+  display: inline-flex;
+  color: #487e8c;
+}
+.planning-summary-metric > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 7px;
+  row-gap: 0;
+  min-width: 0;
+}
+.planning-summary-metric strong {
+  color: #304f5a;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.planning-summary-metric > div > span {
+  color: #4a6570;
+  font-size: 14px;
+}
+.planning-summary-featured .planning-summary-metrics {
+  background: #ffffff0b;
+  border-color: #ffffff22;
+}
+.planning-summary-featured .planning-summary-metric + .planning-summary-metric {
+  border-color: #ffffff22;
+}
+.planning-summary-featured .planning-summary-metric strong {
+  color: #fff;
+}
+.planning-summary-featured .planning-metric-icon,
+.planning-summary-featured .planning-summary-metric > div > span {
+  color: #d3e8ed;
+}
+.planning-summary-footer {
+  margin-top: 12px;
+  min-height: 33px;
+  color: #506873;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.planning-summary-featured .planning-summary-footer {
+  color: #d3e8ed;
+}
+.planning-progress-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.planning-summary-footer .planning-completion {
+  display: inline;
+  margin: 0;
+  font-size: 14px;
+}
+.planning-progress-caption > strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.planning-progress-track {
+  height: 4px;
+  margin-top: 7px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff20;
+}
+.planning-progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--planning-delivered-color);
+}
+.planning-next-delivery {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.planning-next-delivery time {
+  margin-left: auto;
+  font-weight: 600;
+  color: #365f6e;
+}
+.planning-filters {
+  padding-block: 12px;
+}
+.planning-filters .establishment-tab > span:first-child {
+  font-size: 15px;
+  color: inherit;
+}
+@media (max-width: 479px) {
+  .dashboard-shell .planning-summary {
+    padding: 18px;
+  }
+  .planning-summary-main {
+    gap: 10px;
+    margin-block: 12px;
+  }
+  .planning-summary-metric {
+    gap: 8px;
+    padding: 11px 9px;
+  }
+  .planning-summary-metric > div {
+    display: block;
+  }
+  .planning-summary-metric > div > span {
+    display: block;
+    margin-top: 3px;
+  }
+}
+
+.planning-table-feedback {
+  padding: 22px;
+}
+
+.dashboard-shell .planning-summary-value > span {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.planned-caisse-type {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 8px 12px;
+  border: 2px solid var(--crate-type-color, #8b9ca5);
+  border-radius: 9px;
+  background: var(--crate-type-background, #f4f7f8);
+  color: #304853;
+}
+.planned-caisse-type-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.planned-caisse-type-label strong {
+  font-size: 18px;
+  font-weight: 700;
+}
+.planned-caisse-type-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--crate-type-color, #8b9ca5);
+}
+.planned-caisse-type .planned-period {
+  margin-top: 0;
+}
+
+.history-deliveries-table {
+  min-width: 960px;
+}
+.history-deliveries-table .history-caisses-cell {
+  width: 240px;
+  min-width: 190px;
+}
+.history-caisse-types {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 240px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.history-caisse-types .history-caisse-type {
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 7px;
+  border-width: 1.5px;
+  border-radius: 7px;
+}
+.history-caisse-types .planned-caisse-type-label {
+  min-width: 0;
+  max-width: 100%;
+  gap: 5px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.history-caisse-types .planned-caisse-type-label strong {
+  flex-shrink: 0;
+  font-size: 15px;
+}
+.history-caisse-types .planned-caisse-type-label > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.history-caisse-types .planned-caisse-type-dot {
+  width: 6px;
+  height: 6px;
+}
+.history-caisse-missing {
+  color: #607682;
+  font-size: 14px;
+}
